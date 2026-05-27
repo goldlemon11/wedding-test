@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김기철 • 유푸름 결혼합니다</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Pretendard:wght@300;400;500;600&display=swap');
+        body { font-family: 'Pretendard', sans-serif; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)), 
+                        url('https://picsum.photos/id/1015/800/1200') center/cover no-repeat;
+        }
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+        .gallery-img { aspect-ratio: 1/1; object-fit: cover; width: 100%; transition: all 0.3s; }
+        .gallery-img:hover { transform: scale(1.03); }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+                 background: rgba(0,0,0,0.95); z-index: 9999; align-items: center; justify-content: center; }
+        .modal-content { max-width: 92%; max-height: 85vh; }
+        .close { position: absolute; top: 25px; right: 25px; color: white; font-size: 2.5rem; cursor: pointer; }
+    </style>
+</head>
+<body class="bg-[#f8f1e3] text-[#3f2e1e]">
+
+<div class="max-w-md mx-auto min-h-screen bg-white shadow-2xl overflow-hidden">
+
+    <!-- Hero -->
+    <div class="hero-bg h-screen flex flex-col items-center justify-center text-white text-center px-6 relative">
+        <div class="absolute top-10 text-sm tracking-[4px] opacity-90">2026. 10. 17 SAT</div>
+        <div class="mt-auto mb-12">
+            <h1 class="text-5xl font-light tracking-widest leading-tight">우리 결혼합니다</h1>
+            <p class="text-3xl mt-10 font-light">김기철 • 유푸름</p>
+        </div>
+        <div class="absolute bottom-12 text-xs tracking-widest opacity-70">SCROLL ↓</div>
+    </div>
+
+    <!-- 초대글 -->
+    <div class="px-8 pt-16 pb-20 bg-[#f8f1e3] text-center">
+        <p class="text-[#8a6f4d] tracking-widest text-sm mb-6">INVITATION</p>
+        <h2 class="text-3xl leading-snug font-light">
+            소중한 분들을 모시고<br>서로의 인연을 맺으려 합니다.<br>
+            부디 오셔서 저희의 새로운 시작을<br>축복해 주시면 감사하겠습니다.
+        </h2>
+    </div>
+
+    <!-- 사진 갤러리 (30장) -->
+    <div class="px-8 py-16 bg-[#f8f1e3]">
+        <h3 class="text-center text-3xl font-light mb-3">Our Moments</h3>
+        <p class="text-center text-[#8a6f4d] text-sm mb-10 tracking-widest">함께한 우리 순간들</p>
+        <div id="gallery" class="gallery-grid"></div>
+    </div>
+
+    <!-- 날짜 & 장소 -->
+    <div class="px-8 py-16 bg-white">
+        <div class="bg-white border border-[#e8d9c2] rounded-3xl p-8 text-center">
+            <p class="text-[#d4af77] text-sm tracking-widest">2026년 10월 17일 토요일</p>
+            <p class="text-3xl mt-3 font-light">오후 12시</p>
+            <p class="mt-10 text-[#8a6f4d] text-sm">예식장 이름 · 홀 이름</p>
+            <p class="text-xl mt-1 font-medium">[여기에 예식장 상세 주소 입력하세요]</p>
+            <a href="https://map.kakao.com" target="_blank" 
+               class="mt-10 block bg-[#3f2e1e] text-white py-4 rounded-2xl text-sm font-medium">
+                📍 카카오맵으로 위치 보기
+            </a>
+        </div>
+    </div>
+
+    <!-- 신랑신부 -->
+    <div class="px-8 py-16 bg-[#f8f1e3]">
+        <h3 class="text-center text-2xl mb-10 font-light">신랑 • 신부</h3>
+        <div class="flex justify-around">
+            <div class="text-center">
+                <div class="w-28 h-28 mx-auto bg-white rounded-3xl shadow-md flex items-center justify-center text-6xl mb-4">🤵</div>
+                <p class="font-medium text-lg">김기철</p>
+                <p class="text-xs text-[#8a6f4d]">장남</p>
+            </div>
+            <div class="text-center">
+                <div class="w-28 h-28 mx-auto bg-white rounded-3xl shadow-md flex items-center justify-center text-6xl mb-4">👰</div>
+                <p class="font-medium text-lg">유푸름</p>
+                <p class="text-xs text-[#8a6f4d]">장녀</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 계좌번호 -->
+    <div class="px-8 py-16 bg-white">
+        <h3 class="text-center text-xl mb-8 text-[#6b5a47]">마음 전하실 곳</h3>
+        <div class="space-y-10">
+            <div>
+                <p class="text-xs text-[#8a6f4d]">신랑 김기철</p>
+                <p class="font-medium text-lg">[은행명] [계좌번호]</p>
+                <button onclick="copyAccount(this)" class="mt-3 text-xs border border-[#d4af77] text-[#8a6f4d] px-6 py-2.5 rounded-full hover:bg-[#d4af77] hover:text-white transition-colors">
+                    계좌번호 복사하기
+                </button>
+            </div>
+            <div>
+                <p class="text-xs text-[#8a6f4d]">신부 유푸름</p>
+                <p class="font-medium text-lg">[은행명] [계좌번호]</p>
+                <button onclick="copyAccount(this)" class="mt-3 text-xs border border-[#d4af77] text-[#8a6f4d] px-6 py-2.5 rounded-full hover:bg-[#d4af77] hover:text-white transition-colors">
+                    계좌번호 복사하기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RSVP -->
+    <div class="px-8 py-20 bg-[#f8f1e3] text-center">
+        <h3 class="text-2xl mb-6">참석 의사 전달</h3>
+        <p class="text-[#6b5a47] mb-10">축하의 마음으로 참석하고 싶으신 분들은<br>아래 버튼을 눌러 알려주세요.</p>
+        <a href="https://forms.gle/your-google-form-link-here" target="_blank"
+           class="inline-block bg-[#3f2e1e] text-white px-12 py-5 rounded-3xl text-sm tracking-widest">
+            RSVP 하기 →
+        </a>
+    </div>
+
+    <div class="bg-[#3f2e1e] text-white text-center py-12 text-xs">
+        <p>2026년 10월 17일 토요일 오후 12시</p>
+        <p class="mt-6 opacity-70">김기철 • 유푸름</p>
+    </div>
+</div>
+
+<!-- 모달 -->
+<div id="modal" class="modal">
+    <span class="close" onclick="closeModal()">×</span>
+    <img id="modalImage" class="modal-content" onclick="closeModal()">
+</div>
+
+<script>
+    const photos = [ /* 30장 사진 URL */ 
+        'https://picsum.photos/id/1015/800/800','https://picsum.photos/id/133/800/800',
+        'https://picsum.photos/id/160/800/800','https://picsum.photos/id/201/800/800',
+        'https://picsum.photos/id/211/800/800','https://picsum.photos/id/251/800/800',
+        'https://picsum.photos/id/29/800/800','https://picsum.photos/id/30/800/800',
+        'https://picsum.photos/id/316/800/800','https://picsum.photos/id/342/800/800',
+        'https://picsum.photos/id/366/800/800','https://picsum.photos/id/374/800/800',
+        'https://picsum.photos/id/48/800/800','https://picsum.photos/id/59/800/800',
+        'https://picsum.photos/id/64/800/800','https://picsum.photos/id/70/800/800',
+        'https://picsum.photos/id/82/800/800','https://picsum.photos/id/91/800/800',
+        'https://picsum.photos/id/1005/800/800','https://picsum.photos/id/1016/800/800',
+        'https://picsum.photos/id/102/800/800','https://picsum.photos/id/1036/800/800',
+        'https://picsum.photos/id/106/800/800','https://picsum.photos/id/133/800/800',
+        'https://picsum.photos/id/160/800/800','https://picsum.photos/id/201/800/800',
+        'https://picsum.photos/id/211/800/800','https://picsum.photos/id/29/800/800',
+        'https://picsum.photos/id/316/800/800','https://picsum.photos/id/342/800/800'
+    ];
+
+    function createGallery() {
+        const gallery = document.getElementById('gallery');
+        photos.forEach(src => {
+            const img = document.createElement('img');
+            img.src = src;
+            img.className = 'gallery-img cursor-pointer';
+            img.loading = 'lazy';
+            img.onclick = () => openModal(src);
+            gallery.appendChild(img);
+        });
+    }
+
+    function openModal(src) {
+        document.getElementById('modalImage').src = src;
+        document.getElementById('modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('modal').style.display = 'none';
+    }
+
+    function copyAccount(btn) {
+        const account = btn.previousElementSibling.textContent.trim();
+        navigator.clipboard.writeText(account).then(() => {
+            const original = btn.textContent;
+            btn.textContent = '복사되었습니다 ✓';
+            btn.style.backgroundColor = '#d4af77';
+            btn.style.color = 'white';
+            setTimeout(() => {
+                btn.textContent = original;
+                btn.style.backgroundColor = '';
+                btn.style.color = '';
+            }, 2000);
+        });
+    }
+
+    window.onload = createGallery;
+</script>
+</body>
+</html>
